@@ -1,0 +1,45 @@
+const fs = require('fs')
+const path = require('path')
+const P = require('./page_render.js')
+const SEO = require('./seo.cjs')
+const { replaceDiv, replaceOnce } = require('./shell.cjs')
+const { dirs, pageSlug, pages } = require('./lib.cjs')
+
+const GROUPS = [
+  { name: 'Athletic Performance', noun: 'sports' },
+  { name: 'Strength & Fitness', noun: 'fitness goals' },
+  { name: 'Tactical Readiness', noun: 'tactical jobs' },
+]
+
+function card(program) {
+  return `<div role="listitem" class="program-grid-item w-col w-col-4"><a href="/training-programs/${pageSlug(program)}" class="program-library-button w-inline-block"><img src="../images/program-icons/${program.gid}.svg" loading="lazy" width="48" height="48" alt="" class="program-library-button-icon"/><div class="heading-6">${P.esc(program.label)}</div></a></div>`
+}
+
+function library(pages) {
+  return GROUPS.map((group) => {
+    const members = pages.filter((p) => p.group === group.name).sort((a, b) => a.label.localeCompare(b.label))
+    return `<div class="program-library-program-content"><h2 class="heading-5 center">${P.esc(group.name)}</h2><div role="list" class="program-grid w-row">${members.map(card).join('')}</div></div>`
+  }).join('<div class="divider"></div>')
+}
+
+function counts(pages) {
+  return GROUPS.map((g) => `${pages.filter((p) => p.group === g.name).length} ${g.noun}`)
+}
+
+function indexPage(shell) {
+  const [sports, goals, tactical] = counts(pages)
+  const title = 'Training Programs for Sports, Fitness and Tactical Jobs | Volt Athletics'
+  const description = `Volt training programs for ${sports}, ${goals} and ${tactical}, designed by strength coaches and fitted to your schedule. Preview a sample week of any program.`
+  let html = shell
+    .replace(/<script>\s*document\.addEventListener\('DOMContentLoaded', \(\) => \{\s*const modal = [\s\S]*?<\/script>/, '')
+    .replace(/<div class="modal-wrapper">[\s\S]*?<iframe class="modal-iframe"[^>]*><\/iframe>\s*<\/div>\s*<\/div>/, '')
+  html = replaceOnce(SEO.withMeta(html, title, description), /<div class="heading">Programs built with purpose\.<\/div>/, '<h1 class="heading">Training programs built with purpose</h1>', 'index heading')
+  html = replaceDiv(html, '<div class="program-library-programs">', `<div class="program-library-programs">${library(pages)}</div>`)
+  return SEO.asPreview(SEO.headingsToH2(html))
+}
+
+const missing = pages.filter((p) => !GROUPS.some((g) => g.name === p.group))
+if (missing.length) throw new Error(`no group for ${missing.map((p) => p.key).join(', ')}`)
+fs.mkdirSync(dirs.out, { recursive: true })
+fs.writeFileSync(path.join(dirs.out, 'index.html'), indexPage(fs.readFileSync(path.join(dirs.live, 'index.html'), 'utf8')))
+console.log(`index: out/configurator/index.html (${counts(pages).join(', ')})`)
