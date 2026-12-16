@@ -2,7 +2,7 @@ const { execFileSync } = require('child_process')
 const fs = require('fs')
 const path = require('path')
 const { configuratorPage, borrowedShell, defaultState, SCRIPTS } = require('./configurator.cjs')
-const { library, previewWeek } = require('./index.cjs')
+const { previewWeek, PREVIEW_KEY } = require('./index.cjs')
 const { closingDiv } = require('./shell.cjs')
 const { root, dirs, readJson, pages } = require('./lib.cjs')
 
@@ -41,11 +41,18 @@ function fieldsFor(program, base) {
     'meta-description': unescape(/<meta content="([^"]*)" name="description"\/>/.exec(html)[1]),
     'content-html': `<link rel="stylesheet" href="${base}/configurator.css">${content}`,
     'closing-html': `${between(html, '<section class="teams-section"', '<footer class="footer')}${SCRIPTS.map((file) => `<script src="${base}/${file}"></script>`).join('')}`,
+    group: program.group,
+    'icon-url': `${base}/images/program-icons/${program.gid}.svg`,
+    'preview-week-html': program.key === PREVIEW_KEY ? `<link rel="stylesheet" href="${base}/configurator.css">${previewWeek(`${base}/images/`)}` : '',
   }
 }
 
+const TOKEN_REF = 'op://Marketing/Webflow CMS API Key/credential'
+let cachedToken
+
 function token() {
-  return execFileSync('security', ['find-generic-password', '-s', 'volt-webflow-site-token', '-w'], { encoding: 'utf8' }).trim()
+  cachedToken ??= execFileSync('op', ['read', TOKEN_REF], { encoding: 'utf8' }).trim()
+  return cachedToken
 }
 
 async function webflow(method, route, body) {
@@ -59,7 +66,18 @@ async function webflow(method, route, body) {
   return json
 }
 
-async function push(allFields) {
+async function withGroupIds(allFields) {
+  const { fields } = await webflow('GET', `/collections/${COLLECTION}`)
+  const options = fields.find((field) => field.slug === 'group').validations.options
+  const idByName = Object.fromEntries(options.map((option) => [option.name, option.id]))
+  return allFields.map((fieldData) => {
+    if (!idByName[fieldData.group]) throw new Error(`${fieldData.slug}: Webflow has no "${fieldData.group}" option in the Group field`)
+    return { ...fieldData, group: idByName[fieldData.group] }
+  })
+}
+
+async function push(programFields) {
+  const allFields = await withGroupIds(programFields)
   const { items } = await webflow('GET', `/collections/${COLLECTION}/items?limit=100`)
   const idBySlug = Object.fromEntries(items.map((item) => [item.fieldData.slug, item.id]))
   const updates = allFields.filter((f) => idBySlug[f.slug]).map((fieldData) => ({ id: idBySlug[fieldData.slug], fieldData }))
@@ -82,11 +100,6 @@ async function main() {
     console.log(`${program.key}: content ${fields['content-html'].length.toLocaleString()} chars, closing ${fields['closing-html'].length.toLocaleString()} chars`)
     return fields
   })
-  const indexLibrary = `<div class="program-library-programs">${library({ programs: '/programs-new', images: `${base}/images/` })}</div>`
-  const indexWeek = `<link rel="stylesheet" href="${base}/configurator.css">${previewWeek(`${base}/images/`)}`
-  fs.writeFileSync(path.join(out, 'index-library.html'), indexLibrary)
-  fs.writeFileSync(path.join(out, 'index-week.html'), indexWeek)
-  console.log(`index: library ${indexLibrary.length.toLocaleString()} chars, week ${indexWeek.length.toLocaleString()} chars`)
   console.log(`webflow: assets from ${base}`)
   if (args.includes('--push')) await push(allFields)
 }

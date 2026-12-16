@@ -14,7 +14,6 @@
   const BLOCK_ICON = { WARMUP: 'warm-up', PRIMER: 'activity-type-primer', DRILL: 'activity-type-drill', FINISHER: 'activity-type-finisher', CONDITIONING: 'activity-type-conditioning' }
   const BLOCK_ORDER = ['WARMUP', 'PRIMER', 'DRILL', 'WORKOUT', 'STAND_ALONE', 'FINISHER', 'CONDITIONING']
   const DIMENSION_LABEL = { Split: 'Training Focus', Season: 'Seasons' }
-  const OPTION_SUFFIX = { Split: ' Focus' }
   const HELP_DIMENSIONS = new Set(['Position', 'Event', 'Equipment'])
 
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c])
@@ -85,11 +84,12 @@
     const pills = options
       .map((o) => {
         const on = String(o.value) === String(selected)
-        return `<button type="button" role="listitem" class="option-pill${on ? ' is-selected' : ''}" data-group="${esc(group)}" data-value="${esc(o.value)}" aria-pressed="${on}"><span class="option-pill-text">${esc(o.label)}</span></button>`
+        const unit = o.unit ? `<span class="pill-unit">${esc(o.unit)}</span>` : ''
+        return `<button type="button" role="listitem" class="option-pill${on ? ' is-selected' : ''}" data-group="${esc(group)}" data-value="${esc(o.value)}" aria-pressed="${on}"><span class="option-pill-text">${esc(o.label)}${unit}</span></button>`
       })
       .join('')
     const helpText = help ? `<p class="pill-help">${esc(help)}</p>` : ''
-    return `<div class="pill-block"><div class="body-text bold">${esc(legend)}</div><div role="list" class="option-pills">${pills}</div>${helpText}</div>`
+    return `<div class="pill-block" data-block="${esc(group)}"><div class="body-text bold">${esc(legend)}</div><div role="list" class="option-pills">${pills}</div>${helpText}</div>`
   }
 
   const BLOCK_TYPE_BARS = { HYPERTROPHY: '#14B5E8', STRENGTH_CAPACITY: '#0967E1', STRENGTH: '#FF9238', MAX_STRENGTH: '#FE404D', POWER: '#0099B8', FOUNDATION: '#CB57F3', SPEED: '#26AE80', MUSCULAR_ENDURANCE: '#81AE26', UNLOAD: '#A7A8AD', OFF: '#3C3D41' }
@@ -116,18 +116,11 @@
       .map((p) => `<span class="plan-phase" style="--c:${barColor(p.blockType)};grid-column:${p.from} / ${p.to + 1}"><b>${esc(p.label)}</b>${p.from === p.to ? `Wk ${p.from}` : `Wk ${p.from}–${p.to}`}</span>`)
       .join('')
     const n = plan.length
-    return `<div class="body-text bold">How your ${n} weeks progress</div><div class="plan-timeline" style="--n:${n}" aria-label="${n}-week plan by training phase"><div class="plan-bars">${bars}</div><div class="plan-phases">${labels}</div></div>`
+    return `<div class="body-text bold">Your ${n}-week plan</div><div class="plan-timeline" style="--n:${n}" aria-label="${n}-week plan by training phase"><div class="plan-bars">${bars}</div><div class="plan-phases">${labels}</div></div>`
   }
 
-  function listJoin(items) {
-    return items.length < 3 ? items.join(' to ') : `${items.slice(0, -1).join(', ')} and ${items[items.length - 1]}`
-  }
-
-  function planCaption(variant, week, bucket) {
-    const exercises = week.plans.reduce((sum, p) => sum + p.blocks.filter((b) => b.sub === 'WORKOUT').reduce((n, b) => n + b.groupings.reduce((m, g) => m + g.movements.length, 0), 0), 0)
-    const order = phases(variant.plans[String(week.planWeeks)] || []).map((p) => p.label).filter((label, i, all) => all.indexOf(label) === i)
-    const arc = order.length > 1 ? ` The plan moves through ${listJoin(order)}.` : order.length ? ` Every week is ${order[0]}.` : ''
-    return `<p class="week-caption"><strong>Week 1 of a ${week.planWeeks}-week plan: ${week.days} sessions of ${bucket.replace("-", "–")} minutes and ${exercises} workout exercises.</strong>${arc}</p>`
+  function planCaption(week, bucket) {
+    return `<p class="week-caption">Week 1 of a ${week.planWeeks}-week plan: ${week.days} sessions of ${bucket.replace('-', '–')} minutes.</p>`
   }
 
   function pickerHtml(data, state, week) {
@@ -135,16 +128,15 @@
     const dims = data.dims.map((d) => {
       const selected = state.dims[d.name]
       const help = HELP_DIMENSIONS.has(d.name) && descriptions[d.name] && descriptions[d.name].options[selected]
-      const suffix = OPTION_SUFFIX[d.name] || ''
-      return pillGroup(`dim:${d.name}`, DIMENSION_LABEL[d.name] || d.name, d.options.map((o) => ({ value: o, label: o + suffix })), selected, help)
+      return pillGroup(`dim:${d.name}`, DIMENSION_LABEL[d.name] || d.name, d.options.map((o) => ({ value: o, label: o })), selected, help)
     })
     const length = pillGroup('bucket', 'Workout Duration', data.program.buckets.map((b) => ({ value: b, label: `${b} Min` })), state.bucket)
-    const days = pillGroup('days', 'Days Per Week', week.supported.map((n) => ({ value: n, label: `${n} ${n === 1 ? 'Day' : 'Days'}` })), week.days)
+    const days = pillGroup('days', 'Days Per Week', week.supported.map((n) => ({ value: n, label: String(n), unit: n === 1 ? ' Day' : ' Days' })), week.days)
     const range = data.program.plan_length_weeks
     const lengthHelp = range ? `Shown here as examples. Pick any length from ${range[0]} to ${range[1]} weeks, or match it to your season dates, when you sign up.` : ''
-    const weeks = pillGroup('weeks', 'Program Length', week.lengths.map((n) => ({ value: n, label: `${n} Weeks` })), week.planWeeks, lengthHelp)
+    const weeks = pillGroup('weeks', 'Program Length', week.lengths.map((n) => ({ value: n, label: String(n), unit: ' Weeks' })), week.planWeeks, lengthHelp)
     const tier = state.tiers ? pillGroup('tier', 'Tier', state.tiers.map((t) => ({ value: t, label: t })), state.tier, data.meta && data.meta.description) : ''
-    return [tier, days, length, ...dims, weeks].join('')
+    return [tier, ...dims, length, days, weeks].join('')
   }
 
   function emphasisHtml(meta) {
