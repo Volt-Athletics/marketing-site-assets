@@ -2,6 +2,7 @@ const { execFileSync } = require('child_process')
 const fs = require('fs')
 const path = require('path')
 const { configuratorPage, borrowedShell, defaultState, SCRIPTS } = require('./configurator.cjs')
+const { library, previewWeek } = require('./index.cjs')
 const { closingDiv } = require('./shell.cjs')
 const { root, dirs, readJson, pages } = require('./lib.cjs')
 
@@ -81,6 +82,11 @@ async function main() {
     console.log(`${program.key}: content ${fields['content-html'].length.toLocaleString()} chars, closing ${fields['closing-html'].length.toLocaleString()} chars`)
     return fields
   })
+  const indexLibrary = `<div class="program-library-programs">${library({ programs: '/programs-new', images: `${base}/images/` })}</div>`
+  const indexWeek = `<link rel="stylesheet" href="${base}/configurator.css">${previewWeek(`${base}/images/`)}`
+  fs.writeFileSync(path.join(out, 'index-library.html'), indexLibrary)
+  fs.writeFileSync(path.join(out, 'index-week.html'), indexWeek)
+  console.log(`index: library ${indexLibrary.length.toLocaleString()} chars, week ${indexWeek.length.toLocaleString()} chars`)
   console.log(`webflow: assets from ${base}`)
   if (args.includes('--push')) await push(allFields)
 }

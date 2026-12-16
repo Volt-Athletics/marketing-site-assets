@@ -83,7 +83,7 @@ function configuratorPage(shell, program, data, state, assets = LOCAL) {
   if (goals && !program.keep_page_copy) html = withGoalCards(html, goals)
   html = replaceOnce(html, /(<div class="slider-title"><div class="heading-2">Your first week<\/div><div class="body-text">)[\s\S]*?(<\/div>)/, `$1Pick your schedule, season and focus to see a sample week of the Volt ${P.esc(program.label)} training program set up for you.$2`, 'week summary')
   html = replaceOnce(html, /<div class="slider-list-wrapper">/, `${configuratorForm(program, data, variant, week, state, assets)}${planSummary(data, variant, week)}<div class="slider-list-wrapper" data-slider-bound="1">`, 'slider')
-  html = replaceDiv(html, '<div class="slider-list">', `<div class="slider-list" id="week">${P.weekHtml(week, data.moves, { imageBase: assets.images, female: variant.dims.Anatomy === 'Female' })}</div>`)
+  html = replaceDiv(html, '<div class="slider-list">', `<div class="slider-list pp-week" id="week">${P.weekHtml(week, data.moves, { imageBase: assets.images, female: variant.dims.Anatomy === 'Female' })}</div>`)
   if (stack) html = sectionCopy(html, /<div class="heading-2">Program options(<br\/>)?<\/div>/, 'Training stack', stack, '<div class="pill-blocks">', `<div class="focus-rows">${P.focusRows(stack, assets.images)}</div>`)
   if (injury) html = sectionCopy(html, /<div class="heading-2">[^<]*injury mitigation[^<]*<\/div>/i, `${program.label} injury prevention`, injury, '<div class="pill-block injury-mitigation">', `<div class="focus-rows">${P.focusRows(injury, assets.images)}</div>`, program.keep_page_copy)
   const sliderEnd = closingDiv(html, html.indexOf('<div class="slider-list-wrapper"'))
