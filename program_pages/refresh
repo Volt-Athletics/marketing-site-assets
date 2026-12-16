@@ -1,0 +1,37 @@
+#!/bin/bash
+set -euo pipefail
+cd "$(dirname "$0")"
+core="${CORE:-$HOME/projects/core}"
+fetch=1
+icons=""
+keys=()
+while (( $# )); do
+  case "$1" in
+    --no-fetch) fetch=0 ;;
+    --icons) icons="$2"; shift ;;
+    *) keys+=("$1") ;;
+  esac
+  shift
+done
+if (( fetch )); then
+  gids=$(node lib.cjs gids ${keys[@]+"${keys[@]}"})
+  mkdir -p export
+  if command -v core-env >/dev/null; then
+    core-env -C "$core" bin/rails smart_programs:export_previews OUT="$PWD/export" PROGRAMS="$gids"
+  else
+    (cd "$core" && bin/rails smart_programs:export_previews OUT="$OLDPWD/export" PROGRAMS="$gids")
+  fi
+fi
+node icons.cjs ${icons:+"$icons"}
+node site_data.cjs ${keys[@]+"${keys[@]}"}
+node prune.cjs
+node images.cjs
+mkdir -p live
+pages=(-o live/index.html https://voltathletics.com/training-programs)
+for slug in $(node lib.cjs shells ${keys[@]+"${keys[@]}"}); do
+  pages+=(-o "live/$slug.html" "https://voltathletics.com/training-programs/$slug")
+done
+curl --parallel --parallel-max 6 -sfL "${pages[@]}"
+node configurator.cjs ${keys[@]+"${keys[@]}"}
+node index.cjs
+node check.cjs

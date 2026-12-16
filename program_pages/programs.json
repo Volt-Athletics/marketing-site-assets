@@ -1,0 +1,280 @@
+{
+  "defaults": {
+    "Anatomy": "Male"
+  },
+  "programs": [
+    {
+      "key": "all-around-athlete",
+      "webflow_slug": "all-around-athlete",
+      "label": "All-Around Athlete",
+      "gid": "OWa4fUKS3J",
+      "group": "Athletic Performance"
+    },
+    {
+      "key": "baseball",
+      "webflow_slug": "baseball",
+      "label": "Baseball",
+      "gid": "aoejOMmY7m",
+      "group": "Athletic Performance"
+    },
+    {
+      "key": "basketball",
+      "webflow_slug": "basketball",
+      "label": "Basketball",
+      "gid": "T2oUjoC1pK",
+      "group": "Athletic Performance"
+    },
+    {
+      "key": "cross-country",
+      "webflow_slug": "cross-country",
+      "label": "Cross Country",
+      "gid": "JNV42vabbk",
+      "note": "No Cross Country smart program; uses Running",
+      "group": "Athletic Performance",
+      "keep_page_copy": true
+    },
+    {
+      "key": "field-hockey",
+      "webflow_slug": "field-hockey",
+      "label": "Field Hockey",
+      "gid": "xPqzKUxAXe",
+      "defaults": {
+        "Anatomy": "Female"
+      },
+      "group": "Athletic Performance"
+    },
+    {
+      "key": "fire-and-rescue",
+      "webflow_slug": "fire-and-rescue",
+      "label": "Fire & Rescue",
+      "gid": "J60lrEkJqu",
+      "group": "Tactical Readiness",
+      "tiers": {
+        "Foundations": "J60lrEkJqu",
+        "Maintenance": "bR07S2su1x",
+        "Performance": "q2oxcOr4n4"
+      }
+    },
+    {
+      "key": "football",
+      "webflow_slug": "football",
+      "label": "Football",
+      "gid": "ZjZcTwCP1i",
+      "group": "Athletic Performance"
+    },
+    {
+      "key": "golf",
+      "webflow_slug": "golf",
+      "label": "Golf",
+      "gid": "Nf88Ba1ugs",
+      "group": "Athletic Performance"
+    },
+    {
+      "key": "ice-hockey",
+      "webflow_slug": "ice-hockey",
+      "label": "Ice Hockey",
+      "gid": "Mb1C4phKQk",
+      "group": "Athletic Performance"
+    },
+    {
+      "key": "lacrosse",
+      "webflow_slug": "lacrosse",
+      "label": "Lacrosse",
+      "gid": "5Aq1OxMO5J",
+      "group": "Athletic Performance"
+    },
+    {
+      "key": "law-enforcement",
+      "webflow_slug": "law-enforcement",
+      "label": "Law Enforcement",
+      "gid": "OJltoI2vip",
+      "group": "Tactical Readiness",
+      "tiers": {
+        "Foundations": "OJltoI2vip",
+        "Maintenance": "WB9gZos2hA",
+        "Performance": "UaSrsvJeia"
+      }
+    },
+    {
+      "key": "lean-and-mean",
+      "webflow_slug": "lean-and-mean",
+      "label": "Lean & Mean",
+      "gid": "zwuM15rBlk",
+      "group": "Strength & Fitness"
+    },
+    {
+      "key": "military",
+      "webflow_slug": "military",
+      "label": "Military",
+      "gid": "LzNYbzuxki",
+      "group": "Tactical Readiness",
+      "tiers": {
+        "Foundations": "LzNYbzuxki",
+        "Maintenance": "bSvyTF7Enb",
+        "Performance": "mPinAzJlnv"
+      }
+    },
+    {
+      "key": "mobility-and-pain-management",
+      "webflow_slug": "mobility-and-pain-management",
+      "label": "Mobility & Pain Management",
+      "gid": "qEoE9y20Z1",
+      "note": "Smart program is Mobility & Recovery",
+      "group": "Strength & Fitness"
+    },
+    {
+      "key": "pe",
+      "webflow_slug": "pe",
+      "label": "P.E.",
+      "gid": "sn9K6eATiF",
+      "group": "Athletic Performance"
+    },
+    {
+      "key": "rugby",
+      "webflow_slug": "rugby",
+      "label": "Rugby",
+      "gid": "sRogOfwU8X",
+      "group": "Athletic Performance"
+    },
+    {
+      "key": "soccer",
+      "webflow_slug": "soccer",
+      "label": "Soccer",
+      "gid": "Hny0oaXOoZ",
+      "group": "Athletic Performance"
+    },
+    {
+      "key": "softball",
+      "webflow_slug": "softball",
+      "label": "Softball",
+      "gid": "Kj57rmbYda",
+      "group": "Athletic Performance"
+    },
+    {
+      "key": "strength-and-size",
+      "webflow_slug": "strength-and-size",
+      "label": "Strength & Size",
+      "gid": "HN8ANGv5uT",
+      "group": "Strength & Fitness"
+    },
+    {
+      "key": "swimming",
+      "webflow_slug": "swimming",
+      "label": "Swimming",
+      "gid": "0MlbU2eTPT",
+      "group": "Athletic Performance"
+    },
+    {
+      "key": "tennis",
+      "webflow_slug": "tennis",
+      "label": "Tennis",
+      "gid": "8Mxfa8upbU",
+      "group": "Athletic Performance"
+    },
+    {
+      "key": "track-and-field",
+      "webflow_slug": "track-and-field",
+      "label": "Track & Field",
+      "gid": "akpzBIhAsR",
+      "defaults": {
+        "Event": "Sprints/Jumps"
+      },
+      "group": "Athletic Performance"
+    },
+    {
+      "key": "volleyball",
+      "webflow_slug": "volleyball",
+      "label": "Volleyball",
+      "gid": "IT6RSb3s3h",
+      "group": "Athletic Performance"
+    },
+    {
+      "key": "weight-loss",
+      "webflow_slug": "weight-loss",
+      "label": "Weight Loss",
+      "gid": "XaJ90FMr9b",
+      "group": "Strength & Fitness"
+    },
+    {
+      "key": "wrestling",
+      "webflow_slug": "wrestling",
+      "label": "Wrestling",
+      "gid": "yRDTp3jv2i",
+      "group": "Athletic Performance"
+    },
+    {
+      "key": "at-home-hiit",
+      "label": "At-Home HIIT",
+      "gid": "1nXbXHIj6S",
+      "group": "Strength & Fitness",
+      "slug": "at-home-hiit",
+      "shell": "weight-loss"
+    },
+    {
+      "key": "cycling",
+      "label": "Cycling",
+      "gid": "0xk3aWE51C",
+      "group": "Athletic Performance",
+      "slug": "cycling",
+      "shell": "cross-country"
+    },
+    {
+      "key": "running",
+      "label": "Running",
+      "gid": "JNV42vabbk",
+      "group": "Athletic Performance",
+      "slug": "running",
+      "shell": "cross-country"
+    },
+    {
+      "key": "ultimate-frisbee",
+      "label": "Ultimate Frisbee",
+      "gid": "bfs3kYEaTX",
+      "group": "Athletic Performance",
+      "slug": "ultimate-frisbee",
+      "shell": "soccer"
+    },
+    {
+      "key": "fire-and-rescue-maintenance",
+      "label": "Fire & Rescue Maintenance",
+      "gid": "bR07S2su1x",
+      "group": "Tactical Readiness",
+      "tier_of": "fire-and-rescue"
+    },
+    {
+      "key": "fire-and-rescue-performance",
+      "label": "Fire & Rescue Performance",
+      "gid": "q2oxcOr4n4",
+      "group": "Tactical Readiness",
+      "tier_of": "fire-and-rescue"
+    },
+    {
+      "key": "law-enforcement-maintenance",
+      "label": "Law Enforcement Maintenance",
+      "gid": "WB9gZos2hA",
+      "group": "Tactical Readiness",
+      "tier_of": "law-enforcement"
+    },
+    {
+      "key": "law-enforcement-performance",
+      "label": "Law Enforcement Performance",
+      "gid": "UaSrsvJeia",
+      "group": "Tactical Readiness",
+      "tier_of": "law-enforcement"
+    },
+    {
+      "key": "military-maintenance",
+      "label": "Military Maintenance",
+      "gid": "bSvyTF7Enb",
+      "group": "Tactical Readiness",
+      "tier_of": "military"
+    },
+    {
+      "key": "military-performance",
+      "label": "Military Performance",
+      "gid": "mPinAzJlnv",
+      "group": "Tactical Readiness",
+      "tier_of": "military"
+    }
+  ]
+}
