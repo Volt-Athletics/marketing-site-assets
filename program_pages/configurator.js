@@ -99,7 +99,7 @@
     week.scrollLeft = 0
     buildPager()
     if (planOutline) planOutline.innerHTML = PageRender.planTimeline(variant, plan.planWeeks)
-    if (planCaption) planCaption.innerHTML = PageRender.planCaption(variant, plan, bucket)
+    if (planCaption) planCaption.innerHTML = PageRender.planCaption(plan, bucket)
     return before
   }
 

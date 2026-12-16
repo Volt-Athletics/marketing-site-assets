@@ -13,21 +13,22 @@ const GROUPS = [
   { name: 'Tactical Readiness', noun: 'tactical jobs' },
 ]
 
-const LOCAL = { programs: '/training-programs', images: '../images/' }
 
-function card(program, links) {
-  return `<div role="listitem" class="program-grid-item w-col w-col-4"><a href="${links.programs}/${pageSlug(program)}" class="program-library-button w-inline-block"><img src="${links.images}program-icons/${program.gid}.svg" loading="lazy" width="48" height="48" alt="" class="program-library-button-icon"/><div class="heading-6">${P.esc(program.label)}</div></a></div>`
+function card(program) {
+  return `<div role="listitem" class="program-grid-item w-col w-col-4"><a href="/training-programs/${pageSlug(program)}" class="program-library-button w-inline-block"><img src="../images/program-icons/${program.gid}.svg" loading="lazy" width="48" height="48" alt="" class="program-library-button-icon"/><div class="heading-6">${P.esc(program.label)}</div></a></div>`
 }
 
-function library(links = LOCAL) {
+function library() {
   return GROUPS.map((group) => {
     const members = pages.filter((p) => p.group === group.name).sort((a, b) => a.label.localeCompare(b.label))
-    return `<div class="program-library-program-content"><h2 class="heading-5 center">${P.esc(group.name)}</h2><div role="list" class="program-grid w-row">${members.map((p) => card(p, links)).join('')}</div></div>`
+    return `<div class="program-library-program-content"><h2 class="heading-5 center">${P.esc(group.name)}</h2><div role="list" class="program-grid w-row">${members.map(card).join('')}</div></div>`
   }).join('<div class="divider"></div>')
 }
 
-function previewWeek(images = LOCAL.images) {
-  const program = pages.find((p) => p.key === 'all-around-athlete')
+const PREVIEW_KEY = 'all-around-athlete'
+
+function previewWeek(images = '../images/') {
+  const program = pages.find((p) => p.key === PREVIEW_KEY)
   const data = readJson(path.join(dirs.data, `${program.gid}.json`))
   const variant = L.findVariant(data, defaultState(program, data).dims)
   const week = L.weekFor(variant, variant.dpw, variant.bucket, data.program.plan_weeks)
@@ -53,7 +54,7 @@ function indexPage(shell) {
   return SEO.asPreview(SEO.headingsToH2(html))
 }
 
-module.exports = { library, previewWeek }
+module.exports = { previewWeek, PREVIEW_KEY }
 
 if (require.main === module) {
   const missing = pages.filter((p) => !GROUPS.some((g) => g.name === p.group))
