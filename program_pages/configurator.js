@@ -1,4 +1,9 @@
 (function () {
+  if (new URLSearchParams(location.search).get('audience') === 'teams') document.documentElement.classList.add('for-teams')
+  if (window.self !== window.top) {
+    document.documentElement.classList.add('in-modal')
+    document.querySelectorAll('a[href]:not([href^="#"])').forEach((link) => link.setAttribute('target', '_top'))
+  }
   const form = document.getElementById('configurator')
   if (!form) return
   const week = document.getElementById('week')
@@ -112,12 +117,13 @@
   }
 
   function writeUrl() {
-    const params = new URLSearchParams()
+    const params = new URLSearchParams(location.search)
+    const setOrDrop = (name, value) => (value ? params.set(name, value) : params.delete(name))
     for (const [name, value] of Object.entries(state.dims)) params.set(slug(name), slug(value))
-    if (state.days) params.set('days', state.days)
-    if (state.bucket) params.set('length', state.bucket)
-    if (state.weeks) params.set('weeks', state.weeks)
-    if (tierNames && state.tier !== tierNames[0]) params.set('tier', slug(state.tier))
+    setOrDrop('days', state.days)
+    setOrDrop('length', state.bucket)
+    setOrDrop('weeks', state.weeks)
+    setOrDrop('tier', tierNames && state.tier !== tierNames[0] && slug(state.tier))
     history.replaceState(null, '', `${location.pathname}?${params}`)
   }
 

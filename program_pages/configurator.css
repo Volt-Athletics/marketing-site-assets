@@ -57,6 +57,11 @@
 .week-caption { margin: 0; max-width: 820px; color: var(--pp-muted); font-family: var(--pp-font); font-size: 16px; line-height: 1.5; }
 #week .slider-card { flex: none; width: 345px; min-width: 0; max-width: calc(100vw - 40px); }
 
+.goal-badge { position: relative; display: grid; place-items: center; width: 130px; max-width: 100%; height: auto; aspect-ratio: 1; margin: 0 auto; }
+.goal-badge::before, .goal-badge::after { content: ""; position: absolute; border: 1px solid #ff351066; border-radius: 50%; box-shadow: 0 7px 15px #ff351052; }
+.goal-badge::before { inset: 6.2% 11.5% 16.9%; background: linear-gradient(135deg, #ff002e66, #ff351066, #ff6a0066); }
+.goal-badge::after { inset: 18.5% 23.8% 29.2%; background: linear-gradient(135deg, #ff002e, #ff3510, #ff6a00); }
+.goal-badge img { position: relative; z-index: 1; width: 26%; height: auto; margin-bottom: 11%; filter: brightness(0) invert(1); }
 .focus-rows { display: grid; width: 100%; }
 .focus-item { padding: 16px 0; border-top: 1px solid #ffffff1a; }
 .focus-item:first-child { border-top: 0; padding-top: 0; }
@@ -83,7 +88,8 @@ h1.heading, h2.heading-2 { margin: 0; }
 .athlete-cta-copy { display: grid; gap: 20px; }
 .athlete-cta-copy .heading-2, .athlete-cta-copy .body-text { margin: 0; }
 .athlete-cta-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; margin-top: 4px; }
-.athlete-cta-proof { margin: 4px 0 0; color: #fff; font-family: var(--pp-font); font-size: 16px; font-weight: 700; }
+.athlete-cta-social { display: grid; gap: 10px; margin-top: 8px; padding: 20px 24px; border: 1px solid #ffffff1a; border-radius: 16px; background: #ffffff0a; }
+.athlete-cta-proof { margin: 0; color: #fff; font-family: var(--pp-font); font-size: 16px; font-weight: 700; }
 .athlete-cta-quote { margin: 0; padding: 0; border: 0; color: var(--pp-muted); font-family: var(--pp-font); font-size: 16px; font-style: normal; line-height: 1.5; max-width: 56ch; }
 .athlete-cta-quote cite { display: block; margin-top: 6px; color: #8e9aaf; font-size: 14px; font-style: normal; }
 @media (max-width: 991px) { .athlete-cta { grid-template-columns: 1fr; gap: 32px; } }
@@ -146,6 +152,18 @@ h2.heading-5 { margin: 0; }
 .pp-config #configurator [data-block="days"] { grid-row: 2; grid-column: 1; }
 .pp-config #configurator [data-block="weeks"] { grid-row: 2; grid-column: 2; }
 .pp-config #configurator[data-duration-row="2"] [data-block="bucket"] { grid-row: 2; grid-column: 3; }
+.pp-config #configurator { grid-template-columns: repeat(var(--cols), minmax(max-content, 1fr)); row-gap: 26px; column-gap: 24px; }
+.pp-config #configurator .option-pills { flex-wrap: nowrap; gap: 2px; padding: 4px; border: 1px solid #ffffff1f; border-radius: 999px; background: #ffffff0a; }
+.pp-config #configurator .option-pill { flex: 1 1 auto; justify-content: center; min-width: 0; padding: 7px 16px; border: 0; border-radius: 999px; background: none; }
+.pp-config #configurator .option-pill:hover:not(.is-selected) { background: #ffffff14; }
+.pp-config #configurator .option-pill.is-selected { background: #fff; }
+.pp-config #configurator .option-pill-text { font-size: 14px; font-weight: 600; letter-spacing: 0; text-transform: none; }
+.pp-config #configurator [data-block="days"] .option-pill, .pp-config #configurator [data-block="weeks"] .option-pill { min-width: 0; padding: 7px 10px; }
+@media (min-width: 992px) and (max-width: 1279px) {
+  .pp-config #configurator { grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); }
+  .pp-config #configurator .option-pills { flex-wrap: wrap; border-radius: 22px; }
+  .pp-config #configurator .option-pill { flex: 1 0 auto; }
+}
 
 @media (max-width: 991px) {
   .pp-config #configurator { display: flex; flex-direction: row; flex-wrap: nowrap; gap: 20px; width: auto; margin: 0 -20px; padding: 12px 20px; overflow-x: auto; box-shadow: none; clip-path: none; scrollbar-width: none; }
@@ -155,3 +173,8 @@ h2.heading-5 { margin: 0; }
   .pp-config .plan-timeline { max-width: none; }
   .pp-config #configurator .option-pills { flex-wrap: nowrap; }
 }
+html:not(.for-teams) .teams-only, html.for-teams .app-button, html.for-teams .hero-three .team-link, html.for-teams a[href*="/start-trial"], html.for-teams .athlete-cta, html.for-teams .teams-section a[href$="#pricing"] { display: none !important; }
+html.in-modal .head-navbar, html.in-modal .footer, html.in-modal .related-programs { display: none !important; }
+html.in-modal body, html.in-modal .modal-content { margin-top: 0 !important; padding-top: 0 !important; }
+html.in-modal .pp-config #configurator { top: 0; }
+html.in-modal .teams-section { scroll-margin-top: 24px; }

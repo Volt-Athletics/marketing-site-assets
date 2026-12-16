@@ -40,7 +40,7 @@ function fieldsFor(program, base) {
     'seo-title': unescape(between(html, '<title>', '</title>').slice('<title>'.length)),
     'meta-description': unescape(/<meta content="([^"]*)" name="description"\/>/.exec(html)[1]),
     'content-html': `<link rel="stylesheet" href="${base}/configurator.css">${content}`,
-    'closing-html': `${between(html, '<section class="teams-section"', '<footer class="footer')}${SCRIPTS.map((file) => `<script src="${base}/${file}"></script>`).join('')}`,
+    'closing-html': `${between(html, '<section class="related-programs"', '<footer class="footer')}${SCRIPTS.map((file) => `<script src="${base}/${file}"></script>`).join('')}`,
     group: program.group,
     'icon-url': `${base}/images/program-icons/${program.gid}.svg`,
     'preview-week-html': program.key === PREVIEW_KEY ? `<link rel="stylesheet" href="${base}/configurator.css">${previewWeek(`${base}/images/`)}` : '',

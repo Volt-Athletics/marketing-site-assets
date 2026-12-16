@@ -17,12 +17,17 @@ function focusList(meta, title) {
   return meta.focus_lists.find((l) => l.title === title)
 }
 
-function withGoalCards(html, goals) {
+function withGoalCards(html, goals, images) {
   let index = 0
-  return html.replace(/<h3 class="heading-6">[\s\S]*?<\/h3><div class="body-text([^"]*)">[\s\S]*?<\/div>/g, (match, variantClass) => {
+  return html.replace(/<img[^>]*class="(column-grid-cards-icon[^"]*)"[^>]*\/?>(<div class="column-grid-cards-copy">)<h3 class="heading-6">[\s\S]*?<\/h3><div class="body-text([^"]*)">[\s\S]*?<\/div>/g, (match, iconClass, copyOpen, variantClass) => {
     const item = goals.items[index++]
-    return item ? `<h3 class="heading-6">${P.esc(item.title)}</h3><div class="body-text${variantClass}">${P.esc(item.description)}</div>` : match
+    if (!item) return match
+    return `<span class="${iconClass} goal-badge" aria-hidden="true"><img src="${P.esc(images + item.icon)}" width="34" height="34" alt=""></span>${copyOpen}<h3 class="heading-6">${P.esc(item.title)}</h3><div class="body-text${variantClass}">${P.esc(item.description)}</div>`
   })
+}
+
+function withoutEmptyCardLinks(html) {
+  return html.replace(/<a href="#"(?: target="_blank")? (class="column-grid-cards-card[^"]*")([^>]*)>([\s\S]*?)<\/a>/g, '<div $1$2>$3</div>')
 }
 
 function sectionCopy(html, headingPattern, newHeading, list, opening, body, keepCopy = false) {
@@ -85,7 +90,8 @@ function configuratorPage(shell, program, data, state, assets = LOCAL) {
   const heroEnd = html.indexOf('<div class="bg-text-section">')
   const containerClose = html.lastIndexOf('</div>', heroEnd)
   html = `${html.slice(0, containerClose)}${P.emphasisHtml(meta)}${html.slice(containerClose)}`
-  if (goals && !program.keep_page_copy) html = withGoalCards(html, goals)
+  if (goals && !program.keep_page_copy) html = withGoalCards(html, goals, assets.images)
+  html = withoutEmptyCardLinks(html)
   html = replaceOnce(html, /(<div class="slider-title"><div class="heading-2">Your first week<\/div><div class="body-text">)[\s\S]*?(<\/div>)/, `$1Pick your schedule, season and focus to see a sample week of the Volt ${P.esc(program.label)} training program set up for you.$2`, 'week summary')
   html = replaceOnce(html, /<div class="slider-list-wrapper">/, `<div class="pp-config">${configuratorForm(program, data, variant, week, state, assets)}<div id="plan" class="plan-outline">${P.planTimeline(variant, week.planWeeks)}</div><div class="slider-list-wrapper" data-slider-bound="1">`, 'slider')
   html = replaceDiv(html, '<div class="slider-list">', `<div class="slider-list pp-week" id="week">${P.weekHtml(week, data.moves, { imageBase: assets.images, female: variant.dims.Anatomy === 'Female' })}</div>`)
@@ -93,7 +99,9 @@ function configuratorPage(shell, program, data, state, assets = LOCAL) {
   if (injury) html = sectionCopy(html, /<div class="heading-2">[^<]*injury mitigation[^<]*<\/div>/i, `${program.label} injury prevention`, injury, '<div class="pill-block injury-mitigation">', `<div class="focus-rows">${P.focusRows(injury, assets.images)}</div>`, program.keep_page_copy)
   const sliderEnd = closingDiv(html, html.indexOf('<div class="slider-list-wrapper"'))
   html = `${html.slice(0, sliderEnd)}${weekFooter(data, variant, week)}</div>${SEO.actionSection(program)}${html.slice(sliderEnd)}`
-  html = html.replace('<footer class="footer', `${SEO.teamsSection(program, data)}${SEO.relatedSection(program)}<footer class="footer`)
+  const contentEnd = closingDiv(html, html.indexOf('<div class="modal-content">')) - '</div>'.length
+  html = `${html.slice(0, contentEnd)}${SEO.teamsSection(program, data)}${html.slice(contentEnd)}`
+  html = html.replace('<footer class="footer', `${SEO.relatedSection(program)}<footer class="footer`)
   html = SEO.heroActions(html, program)
   return SEO.withHeadings(SEO.withHead(html, program, data, data.source.updated), program)
 }

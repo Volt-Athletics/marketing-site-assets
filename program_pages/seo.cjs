@@ -124,7 +124,8 @@ function heroActions(html, program) {
   const trial = html.indexOf('<a href="/start-trial"', start)
   if (start < 0 || trial < 0) throw new Error('shell has no hero buttons')
   const end = html.indexOf('</a>', trial) + 4
-  return `${html.slice(0, start)}${appButton(program, 'hero')}${teamLink(program, 'hero')}${html.slice(end)}`
+  const teamButtons = html.slice(start, end).replace(/class="button-/g, 'class="teams-only button-')
+  return `${html.slice(0, start)}${appButton(program, 'hero')}${teamLink(program, 'hero')}${teamButtons}${html.slice(end)}`
 }
 
 function actionSection(program) {
@@ -137,8 +138,7 @@ function actionSection(program) {
     `<h2 class="heading-2">Get your ${label} program built for you</h2>`,
     '<p class="body-text">Every workout is planned by CSCS-certified strength coaches and fitted to your position, season, schedule and equipment, with video for each of 1,500+ exercises.</p>',
     `<div class="athlete-cta-actions">${appButton(program, 'week')}${pricing}</div>`,
-    '<p class="athlete-cta-proof">Join the 2M+ athletes who have trained with Volt.</p>',
-    quote,
+    `<div class="athlete-cta-social"><p class="athlete-cta-proof">Join the 2M+ athletes who have trained with Volt.</p>${quote}</div>`,
   ].join('')
   return `<section class="athlete-cta">${image}<div class="athlete-cta-copy">${copy}</div></section>`
 }
