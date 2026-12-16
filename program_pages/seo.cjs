@@ -152,7 +152,7 @@ function teamsSection(program, data) {
     ['Each athlete trains their version', versions ? `Volt builds each athlete's plan from the right path: ${versions}.` : "Volt builds each athlete's plan around their schedule and experience."],
     ['See who trained', 'Follow completion and progress for the whole team from the coach dashboard.'],
   ]
-  const rows = points.map(([title, body]) => `<div class="focus-item"><div class="focus-copy"><h3 class="focus-title">${title}</h3><p class="focus-desc">${body}</p></div></div>`).join('')
+  const rows = points.map(([title, body]) => `<div class="focus-item"><div class="focus-copy"><h3 class="heading-6 focus-title">${title}</h3><p class="focus-desc">${body}</p></div></div>`).join('')
   const actions = [
     `<a href="/demo" class="button-primary w-button ${tracking(program, 'program_demo_click', 'teams')}">Get a Demo</a>`,
     `<a href="/high-school#pricing" class="button-secondary w-button ${tracking(program, 'program_pricing_click', 'high-school')}">High school pricing</a>`,

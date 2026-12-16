@@ -71,8 +71,15 @@
 .focus-item.has-mark:has(.is-art) { grid-template-columns: 40px minmax(0, 1fr); column-gap: 18px; align-items: center; }
 .focus-icon.is-art { width: 40px; height: 40px; margin: 0; object-fit: contain; }
 .focus-copy { display: grid; gap: 4px; }
-.focus-title { margin: 0; color: #fff; font-family: var(--pp-font); font-size: 18px; font-weight: 800; line-height: 1.4; }
+.focus-title { margin: 0; color: #fff; }
 .focus-desc { margin: 0; color: var(--pp-muted); font-family: var(--pp-font); font-size: 16px; line-height: 1.5; }
+.focus-tile { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 12px; background: color-mix(in srgb, var(--c) 16%, transparent); }
+.focus-tile .focus-icon { margin: 0; }
+.focus-item.has-mark:has(.focus-tile) { grid-template-columns: 48px minmax(0, 1fr); column-gap: 20px; padding: 24px 0; }
+.focus-item.has-mark:has(.focus-tile):first-child { padding-top: 0; }
+@media (min-width: 992px) {
+  .image-with-text-content:has(> .stack-rows) { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: 80px; align-items: center; max-width: none; }
+}
 
 @media (max-width: 991px) {
   .emph-panel { flex-basis: auto; width: 100%; max-width: 560px; }
