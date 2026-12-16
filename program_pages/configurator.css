@@ -40,7 +40,11 @@
 #week .training-days-sets { color: var(--pp-muted); font-size: 15px; font-weight: 400; line-height: 1.35; white-space: nowrap; }
 #week .activity.is-optional { opacity: .5; }
 
-.slider-list { overflow-x: auto; scroll-snap-type: x proximity; padding-bottom: 8px; }
+.slider-list { overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; }
+.slider-list::-webkit-scrollbar { display: none; }
+.slider-arrow { cursor: pointer; }
+.week-dot { width: 10px; height: 10px; padding: 0; border: 0; border-radius: 50%; background: #ffffff4d; cursor: pointer; }
+.week-dot.is-current { background: #fff; }
 .slider-card { scroll-snap-align: start; }
 .plan-summary { display: grid; gap: 14px; width: 100%; }
 .plan-timeline { max-width: 720px; }

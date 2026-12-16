@@ -49,6 +49,46 @@
     }
   }
 
+  const nav = week.closest('.slider-list-wrapper').parentElement.querySelector('.slider-nav')
+  const dots = nav && nav.querySelector('.slider-dots')
+  const [prevArrow, nextArrow] = nav ? nav.querySelectorAll('.slider-arrow') : []
+
+  function pageCount() {
+    return Math.max(1, Math.ceil((week.scrollWidth - 1) / week.clientWidth))
+  }
+
+  function currentPage() {
+    const last = week.scrollWidth - week.clientWidth
+    return last > 0 && week.scrollLeft >= last - 2 ? pageCount() - 1 : Math.round(week.scrollLeft / week.clientWidth)
+  }
+
+  function goToPage(page) {
+    week.scrollTo({ left: Math.max(0, Math.min(page, pageCount() - 1)) * week.clientWidth, behavior: 'smooth' })
+  }
+
+  function markPage() {
+    if (!dots) return
+    const page = currentPage()
+    dots.querySelectorAll('.week-dot').forEach((dot, i) => dot.classList.toggle('is-current', i === page))
+  }
+
+  function buildPager() {
+    if (!nav) return
+    const pages = pageCount()
+    nav.style.display = pages > 1 ? '' : 'none'
+    if (dots) dots.innerHTML = Array.from({ length: pages }, (_, i) => `<button type="button" class="week-dot" data-page="${i}" aria-label="Show days, page ${i + 1} of ${pages}"></button>`).join('')
+    markPage()
+  }
+
+  if (nav) {
+    if (prevArrow) prevArrow.addEventListener('click', () => goToPage(currentPage() - 1))
+    if (nextArrow) nextArrow.addEventListener('click', () => goToPage(currentPage() + 1))
+    if (dots) dots.addEventListener('click', (event) => event.target.dataset.page && goToPage(Number(event.target.dataset.page)))
+    week.addEventListener('scroll', markPage, { passive: true })
+    window.addEventListener('resize', buildPager)
+    buildPager()
+  }
+
   function paint() {
     const before = exerciseNames()
     const variant = SiteLookup.findVariant(data, state.dims)
@@ -57,6 +97,7 @@
     form.innerHTML = PageRender.pickerHtml(data, { dims: state.dims, bucket, tier: state.tier, tiers: tierNames }, plan)
     week.innerHTML = PageRender.weekHtml(plan, data.moves, { imageBase: form.dataset.images, female: state.dims.Anatomy === 'Female' })
     week.scrollLeft = 0
+    buildPager()
     if (planOutline) planOutline.innerHTML = PageRender.planTimeline(variant, plan.planWeeks)
     if (planCaption) planCaption.innerHTML = PageRender.planCaption(variant, plan, bucket)
     return before
