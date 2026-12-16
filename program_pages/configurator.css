@@ -40,7 +40,7 @@
 .pp-week .training-days-sets { color: var(--pp-muted); font-size: 15px; font-weight: 400; line-height: 1.35; white-space: nowrap; }
 .pp-week .activity.is-optional { opacity: .5; }
 
-#week { overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; }
+#week { width: calc(50vw + 50%); max-width: none; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; }
 #week::-webkit-scrollbar { display: none; }
 .slider-arrow { cursor: pointer; }
 .week-dot { width: 10px; height: 10px; padding: 0; border: 0; border-radius: 50%; background: #ffffff4d; cursor: pointer; }
@@ -113,9 +113,11 @@ h1.heading, h2.heading-2 { margin: 0; }
   #week .slider-card.is-entering { animation: card-in .35s ease-out both; animation-delay: calc(var(--i) * 50ms); }
 }
 .pp-week .training-days-movement-wrapper.is-changed { animation: changed 2.4s ease-out; }
+.pp-week .title-and-duration.is-changed { border-radius: 6px; animation: changed-title 2.4s ease-out; }
 @keyframes pill-in { from { opacity: 0; transform: translate(-50%, 12px); } }
 @keyframes card-in { from { opacity: 0; transform: translateY(10px); } }
 @keyframes changed { 0%, 40% { background-color: #ff6a0040; border-color: #ff6a00; } }
+@keyframes changed-title { 0%, 40% { background-color: #ff6a0040; box-shadow: 0 0 0 6px #ff6a0040; } }
 h2.heading-5 { margin: 0; }
 .app-button { flex: none; }
 .app-button .button-text { white-space: nowrap; }

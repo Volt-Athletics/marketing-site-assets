@@ -27,8 +27,17 @@
     if (entries.some((e) => e.isIntersecting)) updated.hidden = true
   }).observe(week)
 
-  function exerciseNames() {
-    return [...week.querySelectorAll('.slider-card')].map((card) => new Set([...card.querySelectorAll('.training-days-movement')].map((e) => e.textContent)))
+  const HIGHLIGHTED = [
+    ['.training-days-movement-wrapper', (row) => row.querySelector('.training-days-movement').textContent],
+    ['.title-and-duration', (row) => `${row.querySelector('.training-days-activity-title').textContent}${row.closest('.is-optional') ? ' (optional)' : ''}`],
+  ]
+
+  function rowNames(card, [rowSelector, nameOf]) {
+    return [...card.querySelectorAll(rowSelector)].map((row) => [row, nameOf(row)])
+  }
+
+  function weekNames() {
+    return [...week.querySelectorAll('.slider-card')].map((card) => new Set(HIGHLIGHTED.flatMap((kind) => rowNames(card, kind).map(([, name]) => name))))
   }
 
   function announce(before) {
@@ -36,8 +45,7 @@
     after.forEach((card, i) => {
       card.classList.add('is-entering')
       card.style.setProperty('--i', i)
-      for (const row of card.querySelectorAll('.training-days-movement-wrapper')) {
-        const name = row.querySelector('.training-days-movement').textContent
+      for (const [row, name] of HIGHLIGHTED.flatMap((kind) => rowNames(card, kind))) {
         if (!before[i] || !before[i].has(name)) row.classList.add('is-changed')
       }
     })
@@ -90,7 +98,7 @@
   }
 
   function paint() {
-    const before = exerciseNames()
+    const before = weekNames()
     const variant = SiteLookup.findVariant(data, state.dims)
     const bucket = state.bucket || variant.bucket
     const plan = SiteLookup.weekFor(variant, state.days || variant.dpw, bucket, state.weeks || data.program.plan_weeks)
