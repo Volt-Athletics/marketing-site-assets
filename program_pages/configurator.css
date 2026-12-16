@@ -151,7 +151,7 @@ h2.heading-5 { margin: 0; }
 .pp-config #configurator .pill-help { display: none; }
 .pp-config #configurator [data-block="days"] { grid-row: 2; grid-column: 1; }
 .pp-config #configurator [data-block="weeks"] { grid-row: 2; grid-column: 2; }
-.pp-config #configurator[data-duration-row="2"] [data-block="bucket"] { grid-row: 2; grid-column: 3; }
+.pp-config #configurator[data-duration-row="2"] [data-block="bucket"] { grid-row: 2; grid-column: 3 / -1; }
 .pp-config #configurator { grid-template-columns: repeat(var(--cols), minmax(max-content, 1fr)); row-gap: 26px; column-gap: 24px; }
 .pp-config #configurator .option-pills { flex-wrap: nowrap; gap: 2px; padding: 4px; border: 1px solid #ffffff1f; border-radius: 999px; background: #ffffff0a; }
 .pp-config #configurator .option-pill { flex: 1 1 auto; justify-content: center; min-width: 0; padding: 7px 16px; border: 0; border-radius: 999px; background: none; }
@@ -160,14 +160,15 @@ h2.heading-5 { margin: 0; }
 .pp-config #configurator .option-pill-text { font-size: 14px; font-weight: 600; letter-spacing: 0; text-transform: none; }
 .pp-config #configurator [data-block="days"] .option-pill, .pp-config #configurator [data-block="weeks"] .option-pill { min-width: 0; padding: 7px 10px; }
 @media (min-width: 992px) and (max-width: 1279px) {
-  .pp-config #configurator { grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); }
+  .pp-config #configurator { grid-template-columns: repeat(var(--cols), auto); justify-content: stretch; }
   .pp-config #configurator .option-pills { flex-wrap: wrap; border-radius: 22px; }
-  .pp-config #configurator .option-pill { flex: 1 0 auto; }
+  .pp-config #configurator .option-pill { min-width: auto; padding-inline: 10px; }
 }
 
 @media (max-width: 991px) {
   .pp-config #configurator { display: flex; flex-direction: row; flex-wrap: nowrap; gap: 20px; width: auto; margin: 0 -20px; padding: 12px 20px; overflow-x: auto; box-shadow: none; clip-path: none; scrollbar-width: none; }
   .pp-config #configurator::-webkit-scrollbar { display: none; }
+  .pp-config #configurator::after { content: ""; position: sticky; right: -20px; flex: none; align-self: stretch; width: 40px; margin: -12px -20px -12px -60px; background: linear-gradient(to right, #20212500, #202125); pointer-events: none; }
   .pp-config #configurator .pill-block { flex: none; }
   .pp-config .plan-outline { overflow-x: auto; scrollbar-width: none; }
   .pp-config .plan-timeline { max-width: none; }
