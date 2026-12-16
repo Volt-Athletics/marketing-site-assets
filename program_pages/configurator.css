@@ -25,27 +25,27 @@
 .pill-help { margin: 0; color: var(--pp-muted); font-family: var(--pp-font); font-size: 15px; line-height: 1.45; max-width: 60ch; }
 
 .block-icon { flex: none; width: 20px; height: 20px; }
-#week .training-days { gap: 0; padding: 20px; }
-#week .training-days-day { border: 0; padding: 0 0 8px; }
-#week .training-days-day .text { font-size: 20px; font-weight: 800; line-height: 1.3; }
-#week .activity, #week .activity-2 { background: none; border: 0; border-radius: 0; border-top: 1px solid #ffffff1a; overflow: visible; }
-#week .training-days-day + .activity, #week .training-days-day + .activity-2 { border-top: 0; }
-#week .training-days-activity-wrapper, #week .content-container-2 { border-left-width: 0; padding: 14px 0; gap: 12px; }
-#week .content-container-2 { padding-bottom: 20px; }
-#week .training-days-activity-title { font-size: 16px; font-weight: 700; line-height: 1.35; }
-#week .training-days-duration { color: var(--pp-muted); font-size: 15px; font-weight: 400; line-height: 1.35; white-space: nowrap; }
-#week .training-days-movement-wrapper { height: auto; min-height: 76px; }
-#week .training-days-thumb { width: 56px; height: 56px; flex: none; }
-#week .training-days-movement { font-size: 15px; font-weight: 500; line-height: 1.35; }
-#week .training-days-sets { color: var(--pp-muted); font-size: 15px; font-weight: 400; line-height: 1.35; white-space: nowrap; }
-#week .activity.is-optional { opacity: .5; }
+.pp-week .training-days { gap: 0; padding: 20px; }
+.pp-week .training-days-day { border: 0; padding: 0 0 8px; }
+.pp-week .training-days-day .text { font-size: 20px; font-weight: 800; line-height: 1.3; }
+.pp-week .activity, .pp-week .activity-2 { background: none; border: 0; border-radius: 0; border-top: 1px solid #ffffff1a; overflow: visible; }
+.pp-week .training-days-day + .activity, .pp-week .training-days-day + .activity-2 { border-top: 0; }
+.pp-week .training-days-activity-wrapper, .pp-week .content-container-2 { border-left-width: 0; padding: 14px 0; gap: 12px; }
+.pp-week .content-container-2 { padding-bottom: 20px; }
+.pp-week .training-days-activity-title { font-size: 16px; font-weight: 700; line-height: 1.35; }
+.pp-week .training-days-duration { color: var(--pp-muted); font-size: 15px; font-weight: 400; line-height: 1.35; white-space: nowrap; }
+.pp-week .training-days-movement-wrapper { height: auto; min-height: 76px; }
+.pp-week .training-days-thumb { width: 56px; height: 56px; flex: none; }
+.pp-week .training-days-movement { font-size: 15px; font-weight: 500; line-height: 1.35; }
+.pp-week .training-days-sets { color: var(--pp-muted); font-size: 15px; font-weight: 400; line-height: 1.35; white-space: nowrap; }
+.pp-week .activity.is-optional { opacity: .5; }
 
-.slider-list { overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; }
-.slider-list::-webkit-scrollbar { display: none; }
+#week { overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; }
+#week::-webkit-scrollbar { display: none; }
 .slider-arrow { cursor: pointer; }
 .week-dot { width: 10px; height: 10px; padding: 0; border: 0; border-radius: 50%; background: #ffffff4d; cursor: pointer; }
 .week-dot.is-current { background: #fff; }
-.slider-card { scroll-snap-align: start; }
+#week .slider-card { scroll-snap-align: start; }
 .plan-summary { display: grid; gap: 14px; width: 100%; }
 .plan-timeline { max-width: 720px; }
 .plan-bars, .plan-phases { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); column-gap: 6px; }
@@ -114,7 +114,7 @@ h1.heading, h2.heading-2 { margin: 0; }
   .week-updated-pill { animation: pill-in .25s ease-out; }
   #week .slider-card.is-entering { animation: card-in .35s ease-out both; animation-delay: calc(var(--i) * 50ms); }
 }
-#week .training-days-movement-wrapper.is-changed { animation: changed 2.4s ease-out; }
+.pp-week .training-days-movement-wrapper.is-changed { animation: changed 2.4s ease-out; }
 @keyframes pill-in { from { opacity: 0; transform: translate(-50%, 12px); } }
 @keyframes card-in { from { opacity: 0; transform: translateY(10px); } }
 @keyframes changed { 0%, 40% { background-color: #ff6a0040; border-color: #ff6a00; } }

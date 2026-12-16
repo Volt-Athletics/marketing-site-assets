@@ -18,7 +18,7 @@ function checkPage(program) {
   const h1s = (html.match(/<h1\b/g) || []).length
   if (h1s !== 1) problem(where, `${h1s} H1 headings, expected 1`)
   if (!/<title>[^<]+<\/title>/.test(html)) problem(where, 'empty page title')
-  const week = html.indexOf('<div class="slider-list" id="week">')
+  const week = html.indexOf('<div class="slider-list pp-week" id="week">')
   if (week < 0 || !html.slice(week, closingDiv(html, week)).includes('class="slider-card')) problem(where, 'no sample week')
   const visible = html.replace(/<(script|style)\b[\s\S]*?<\/\1>/g, '')
   if (/>[^<]*\b(undefined|NaN|null)\b[^<]*</.test(visible)) problem(where, 'shows "undefined", "NaN" or "null" text')
