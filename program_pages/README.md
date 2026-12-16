@@ -1,6 +1,6 @@
 # Program pages
 
-Builds the voltathletics.com training program pages (`/training-programs/<sport>`) and the program index from Volt's smart programs. Each page has a configurator: pick days, session length, season, position and program length, and it shows the week the app would build. The weeks come from core's own program builder run on prod data, so the site matches the app.
+Builds the voltathletics.com training program pages (`/training-programs/<sport>`) and the program index from Volt's smart programs, and pushes them to Webflow. Each page has a configurator: pick days, session length, season, position and program length, and it shows the week the app would build. The weeks come from core's own program builder run on prod data, so the site matches the app.
 
 ## Quick start
 
@@ -60,6 +60,42 @@ Delete its entry from `programs.json` and refresh. Prune deletes its data file, 
 ### Tactical programs with tiers
 
 Military, Law Enforcement and Fire & Rescue each have three smart programs (Foundations, Maintenance, Performance) shown as one page with a Tier option. The page entry lists them in `tiers`; each tier program also has its own entry with `tier_of` so its data is exported, but it gets no page or index card.
+
+## Getting changes to Webflow
+
+The pages run on Webflow from the **Programs (new)** CMS collection, one item per program page (tier programs that only feed another page get no item). `webflow.cjs` turns each built page into its item's fields and points them at this repo's files on jsDelivr, pinned to the commit you push from.
+
+| In Webflow | What it does | How it changes |
+|---|---|---|
+| Programs (new) collection | Each item holds the page body, closing sections, SEO title and description, index group and icon link. All-Around Athlete's item also holds the index's sample week. | `webflow.cjs --push` |
+| Programs (new) template page | Shows an item's fields inside the site's header and footer | Designer only |
+| Training Programs (new) page | The index: three card lists (one per Group) and a sample-week list, all read from the collection | Updates itself when items change |
+
+While in testing, these live at `/programs-new/<slug>` and `/programs-new-index`, with a password and a noindex tag.
+
+### Push an update
+
+After any refresh, data change or change to the files the pages load:
+
+1. Run the refresh (or `program_pages/refresh --no-fetch` for code-only changes) and make sure the check ends with "look right".
+2. Commit and push. The script stops if `data/`, `images/`, `configurator.css` or the page scripts have uncommitted changes, or if the commit isn't on GitHub yet, because jsDelivr can only serve pushed commits.
+3. `node program_pages/webflow.cjs` is a dry run: it writes each item's fields to `out/webflow/<key>.json` and prints their sizes. Add program keys to limit it, e.g. `node program_pages/webflow.cjs football`.
+4. `node program_pages/webflow.cjs --push` updates the existing items and creates new programs as draft items. It publishes nothing.
+5. For a new program, open its draft item in the Webflow CMS, review it, and set it ready to publish.
+6. Publish in Webflow. A publish sends out the whole site, including anyone else's unpublished edits, so check with the other site editors first. To publish only to the staging site (voltathletics.webflow.io), untick the custom domain.
+
+The script reads the Webflow API key from 1Password (Marketing vault, "Webflow CMS API Key") with the `op` CLI, so 1Password may ask you to approve. The key can only read and write CMS items. Don't copy it into files or the terminal.
+
+### Done by hand in Webflow
+
+- **Removing a program:** archive its item. The script never deletes items.
+- **Groups:** the collection's Group options must match the `group` names in `programs.json` exactly; the push stops on a missing one. A new group also needs its own card list on the index.
+- **Index sample week:** its list is sorted by name with a limit of 1, so it shows All-Around Athlete, the first name alphabetically and the only item with a sample week (`PREVIEW_KEY` in `index.cjs`). Webflow rejects filters on that page, so if a program that sorts earlier is added, or you change `PREVIEW_KEY`, adjust that list in the Designer.
+- **Layout:** changing the template or the index layout is Designer work. The API can't connect fields to page elements.
+
+### After merging to main
+
+Each page loads files from the commit it was pushed from. After merging this work to main, run `webflow.cjs --push` from main and publish, so no page depends on a branch that gets deleted.
 
 ## programs.json
 
@@ -140,3 +176,4 @@ The export covers every variant, session length and program length the configura
 | `page_render.js`, `site_lookup.js`, `configurator.js`, `configurator.css` | Page markup, week lookup, browser behaviour and styles (these ship to the site) |
 | `shell.cjs` | Helpers for replacing parts of the Webflow markup |
 | `check.cjs` | Health check |
+| `webflow.cjs` | Turns built pages into Webflow CMS items and pushes them (see [Getting changes to Webflow](#getting-changes-to-webflow)) |
