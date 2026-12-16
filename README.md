@@ -10,4 +10,4 @@ These files are what the live program pages use today.
 
 ## Program pages (new)
 
-`program_pages/` builds the training program pages and the program index, with a configurator and the app's real program data. See [program_pages/README.md](program_pages/README.md) for how to refresh programs, add new ones and manage images and icons.
+`program_pages/` builds the training program pages and the program index, with a configurator and the app's real program data. See [program_pages/README.md](program_pages/README.md) for how to refresh programs, add new ones, manage images and icons, and push updates to Webflow.
