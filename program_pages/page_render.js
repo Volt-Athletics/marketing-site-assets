@@ -11,6 +11,7 @@
     focus_drill: 'activity-type-drill',
     category_injury: 'zap',
   }
+  const FOCUS_TINT = { focus_warmup: 'WARMUP', focus_primer: 'PRIMER', focus_finisher: 'FINISHER', focus_conditioning: 'CONDITIONING', focus_drill: 'DRILL', category_injury: 'WORKOUT' }
   const BLOCK_ICON = { WARMUP: 'warm-up', PRIMER: 'activity-type-primer', DRILL: 'activity-type-drill', FINISHER: 'activity-type-finisher', CONDITIONING: 'activity-type-conditioning' }
   const BLOCK_ORDER = ['WARMUP', 'PRIMER', 'DRILL', 'WORKOUT', 'STAND_ALONE', 'FINISHER', 'CONDITIONING']
   const DIMENSION_LABEL = { Split: 'Training Focus', Season: 'Seasons' }
@@ -155,12 +156,12 @@
   }
 
   function focusCopy(item) {
-    return `<div class="focus-copy"><h3 class="focus-title">${esc(item.title)}</h3><p class="focus-desc">${esc(item.description)}</p></div>`
+    return `<div class="focus-copy"><h3 class="heading-6 focus-title">${esc(item.title)}</h3><p class="focus-desc">${esc(item.description)}</p></div>`
   }
 
   function focusMark(item, imageBase) {
     const icon = FOCUS_ICON[item.color]
-    if (icon) return `<img class="focus-icon" src="${esc(activityIcon(imageBase, icon))}" width="24" height="24" alt="">`
+    if (icon) return `<span class="focus-tile" style="--c:${BLOCK_COLOR[FOCUS_TINT[item.color]] || DEFAULT_COLOR}"><img class="focus-icon" src="${esc(activityIcon(imageBase, icon))}" width="24" height="24" alt=""></span>`
     if (item.icon) return `<img class="focus-icon is-art" src="${esc(imageBase + item.icon)}" width="40" height="40" alt="">`
     const color = FOCUS_COLOR[item.color]
     return color ? `<i class="focus-swatch" style="--c:${color}" aria-hidden="true"></i>` : ''
