@@ -25,9 +25,14 @@
   document.body.appendChild(updated)
   updated.addEventListener('click', () => {
     updated.hidden = true
-    week.scrollIntoView({ block: 'start' })
+    const stuckBarBottom = parseFloat(getComputedStyle(form).top) + form.offsetHeight
+    window.scrollTo({ top: week.getBoundingClientRect().top + window.scrollY - stuckBarBottom - 16 })
   })
   let hideTimer = null
+  let shownAt = 0
+  window.addEventListener('scroll', () => {
+    if (!updated.hidden && Math.abs(window.scrollY - shownAt) > 40) updated.hidden = true
+  }, { passive: true })
   new IntersectionObserver((entries) => {
     if (entries.some((e) => e.isIntersecting)) updated.hidden = true
   }).observe(week)
@@ -57,6 +62,10 @@
     const rect = week.getBoundingClientRect()
     if (rect.top > window.innerHeight || rect.bottom < 0) {
       updated.hidden = false
+      const bar = form.getBoundingClientRect()
+      const defaultTop = window.innerHeight - 24 - updated.offsetHeight
+      updated.style.bottom = bar.top < window.innerHeight && bar.bottom > defaultTop ? `${window.innerHeight - bar.top + 12}px` : ''
+      shownAt = window.scrollY
       clearTimeout(hideTimer)
       hideTimer = setTimeout(() => (updated.hidden = true), 6000)
     }
@@ -206,7 +215,12 @@
 
   form.addEventListener('click', (event) => {
     const pill = event.target.closest('[data-group]')
-    if (pill) load().then(() => choose(pill))
+    if (!pill) return
+    for (const option of form.querySelectorAll(`[data-group="${CSS.escape(pill.dataset.group)}"]`)) {
+      option.classList.toggle('is-selected', option === pill)
+      option.setAttribute('aria-pressed', option === pill)
+    }
+    load().then(() => choose(pill))
   })
   form.addEventListener('pointerover', () => load(), { once: true })
   form.addEventListener('focusin', () => load(), { once: true })
