@@ -71,7 +71,7 @@ The pages run on Webflow from the **Programs (new)** CMS collection, one item pe
 | Programs (new) template page | Shows an item's fields inside the site's header and footer | Designer only |
 | Training Programs (new) page | The index: three card lists (one per Group) and a sample-week list, all read from the collection | Updates itself when items change |
 
-They live at `/training-programs/<slug>` and `/training-programs`. The old collection and index sit at `/training-programs-old`. Until go-live, the new template and index keep a password and a noindex tag.
+They live at `/training-programs/<slug>` and `/training-programs`. The old collection and index sit at `/training-programs-old`.
 
 ### Push an update
 
