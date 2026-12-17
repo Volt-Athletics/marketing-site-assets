@@ -87,9 +87,14 @@ function withAltText(html) {
   return html.replace(/<img\b(?![^>]*\balt=)([^>]*?)(\/?)>/g, '<img$1 alt=""$2>')
 }
 
+const GENERAL_PROGRAM = 'all-around-athlete'
+
 function relatedPrograms(program) {
-  const at = pages.findIndex((p) => p.key === program.key)
-  return [-3, -2, -1, 1, 2, 3].map((step) => pages[(at + step + pages.length) % pages.length])
+  const group = pages.filter((p) => p.group === program.group).sort((a, b) => a.label.localeCompare(b.label))
+  const at = group.findIndex((p) => p.key === program.key)
+  const neighbours = [-2, -1, 1, 2, 3].map((step) => group[(at + step + group.length * 4) % group.length])
+  const general = pages.find((p) => p.key === GENERAL_PROGRAM)
+  return [...new Set([...neighbours, general])].filter((p) => p.key !== program.key)
 }
 
 function relatedSection(program) {

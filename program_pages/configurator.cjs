@@ -9,6 +9,8 @@ const { root, dirs, readJson, config, gidsOf, pages, shellSlug, versioned } = re
 const SCRIPTS = ['site_lookup.js', 'page_render.js', 'configurator.js']
 const LOCAL = { images: '../images/', data: (gid) => versioned(`data/${gid}.json`) }
 
+const GROUP_TAGLINE = { 'Athletic Performance': 'Sport-specific Program', 'Strength & Fitness': 'Fitness Program', 'Tactical Readiness': 'Tactical Program' }
+
 function formatDate(isoDay) {
   return new Date(`${isoDay}T12:00:00Z`).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' })
 }
@@ -86,6 +88,7 @@ function configuratorPage(shell, program, data, state, assets = LOCAL) {
   let html = shell
     .replace(/<script>\s*document\.addEventListener\("DOMContentLoaded"[\s\S]*?<\/script>/, '')
     .replace(/<div\s+data-program-preview-url="[^"]*"\s+style="display: none;"\s*><\/div>/, '')
+  html = replaceOnce(html, /<div class="tagline">Sport-specific Program<\/div>/, `<div class="tagline">${GROUP_TAGLINE[program.group]}</div>`, 'hero label')
   if (!program.keep_page_copy) html = replaceOnce(html, /(<div class="hero-three-tagline-copy"><div class="heading">[^<]*<\/div><div class="body-text">)[\s\S]*?(<\/div>)/, `$1${P.esc(meta.description)}$2`, 'hero copy')
   const heroEnd = html.indexOf('<div class="bg-text-section">')
   const containerClose = html.lastIndexOf('</div>', heroEnd)
