@@ -165,7 +165,7 @@ function teamsSection(program, data) {
   ].join('')
   const copy = `<div class="tagline">For coaches and schools</div><h2 class="heading-2">Run ${label} training for your whole team</h2><div class="focus-rows">${rows}</div><div class="teams-actions">${actions}</div>`
   const image = `<img class="teams-image" src="${TEAMS_IMAGE}" loading="lazy" alt="Volt coach dashboard showing a team's training program by week">`
-  return `<section class="teams-section" id="teams"><div class="teams-grid"><div class="teams-copy">${copy}</div>${image}</div></section>`
+  return `<section class="teams-section" id="teams" data-scroll-time="0.35"><div class="teams-grid"><div class="teams-copy">${copy}</div>${image}</div></section>`
 }
 
 function localLinks(html) {

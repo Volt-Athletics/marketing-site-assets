@@ -26,7 +26,7 @@
   updated.addEventListener('click', () => {
     updated.hidden = true
     const stuckBarBottom = parseFloat(getComputedStyle(form).top) + form.offsetHeight
-    window.scrollTo({ top: week.getBoundingClientRect().top + window.scrollY - stuckBarBottom - 16 })
+    window.scrollTo({ top: week.getBoundingClientRect().top + window.scrollY - stuckBarBottom - 16, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
   })
   let hideTimer = null
   let shownAt = 0
