@@ -61,7 +61,7 @@
 .goal-badge::before, .goal-badge::after { content: ""; position: absolute; border: 1px solid #ff351066; border-radius: 50%; box-shadow: 0 7px 15px #ff351052; }
 .goal-badge::before { inset: 6.2% 11.5% 16.9%; background: linear-gradient(135deg, #ff002e66, #ff351066, #ff6a0066); }
 .goal-badge::after { inset: 18.5% 23.8% 29.2%; background: linear-gradient(135deg, #ff002e, #ff3510, #ff6a00); }
-.goal-badge img { position: relative; z-index: 1; width: 26%; height: auto; margin-bottom: 11%; filter: brightness(0) invert(1); }
+.goal-badge img { position: relative; z-index: 1; width: 26%; height: auto; aspect-ratio: 1; object-fit: contain; margin-bottom: 11%; filter: brightness(0) invert(1); }
 .focus-rows { display: grid; width: 100%; }
 .focus-item { padding: 16px 0; border-top: 1px solid #ffffff1a; }
 .focus-item:first-child { border-top: 0; padding-top: 0; }
